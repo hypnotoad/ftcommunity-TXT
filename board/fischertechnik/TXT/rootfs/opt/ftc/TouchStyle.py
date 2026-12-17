@@ -515,6 +515,8 @@ class TouchApplication(QApplication):
         QApplication.__init__(self, args)
         self.installEventFilter(_LazyTouchHandler(self))
         TouchSetStyle(self)
+        # draw edit box cursors as a solid (non-blinking) vertical line
+        self.setCursorFlashTime(0)
 
 
 _BUSY_FRAME_CACHE = {}
